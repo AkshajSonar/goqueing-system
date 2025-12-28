@@ -9,12 +9,17 @@ import (
 )
 
 func main() {
+	// Load environment variables
+	config.LoadEnv()
+
 	// Connect MongoDB
 	config.ConnectMongo()
 
 	// Register routes
 	router := routes.RegisterRoutes()
 
-	log.Println("Server running on :8080")
-	log.Fatal(http.ListenAndServe(":8080", router))
+	port := config.GetEnv("SERVER_PORT")
+	log.Println("🚀 Server running on :" + port)
+
+	log.Fatal(http.ListenAndServe(":"+port, router))
 }
